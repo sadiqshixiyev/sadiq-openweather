@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sadiq-openweather"
+version = "0.1.0"
+description = "Текущая погода по городу или координатам через OpenWeather API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "sadiqshixiyev"}]
+keywords = ["openweather", "weather", "geocoding", "cli"]
+dependencies = ["requests>=2.32.4,<3"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/sadiqshixiyev/sadiq-openweather"
+Issues = "https://github.com/sadiqshixiyev/sadiq-openweather/issues"
+
+[project.scripts]
+sadiq-weather = "sadiq_openweather.cli:main"
+
+[project.optional-dependencies]
+dev = ["coverage>=7", "ruff>=0.9", "build>=1.2", "twine>=6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sadiq_openweather"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.coverage.run]
+branch = true
+source = ["sadiq_openweather"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 100
