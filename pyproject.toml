@@ -33,7 +33,13 @@ Issues = "https://github.com/sadiqshixiyev/sadiq-openweather/issues"
 sadiq-weather = "sadiq_openweather.cli:main"
 
 [project.optional-dependencies]
-dev = ["coverage>=7", "ruff>=0.9", "build>=1.2", "twine>=6"]
+dev = [
+    "coverage>=7",
+    "tomli>=2; python_version < '3.11'",
+    "ruff>=0.9",
+    "build>=1.2",
+    "twine>=6",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sadiq_openweather"]
